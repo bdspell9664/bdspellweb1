@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人博客 - 壁纸</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- 导航栏 (复用index.html的导航栏结构) -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <i class="fas fa-blog mr-2"></i>个人博客
+            </a>
+            
+            <!-- 导航菜单 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="blog.html" class="nav-link">博客</a>
+                <a href="wallpaper.html" class="nav-link active">壁纸</a>
+                <a href="about.html" class="nav-link">关于</a>
+            </div>
+            
+            <!-- 右侧功能按钮 -->
+            <div class="flex items-center space-x-4">
+                <!-- 主题切换按钮 -->
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                
+                <!-- 搜索按钮 -->
+                <button id="searchToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-search"></i>
+                </button>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobileMenuToggle" class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">首页</a>
+                <a href="blog.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">博客</a>
+                <a href="wallpaper.html" class="block py-2 px-3 rounded-lg bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400">壁纸</a>
+                <a href="about.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">关于</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 搜索框 -->
+    <div id="searchContainer" class="fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50 hidden">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <input type="text" placeholder="搜索壁纸..." class="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button id="closeSearch" class="ml-4 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <main class="container mx-auto px-4 py-20">
+        <!-- 页面标题 -->
+        <h1 class="text-4xl font-bold mb-8 text-center">精选壁纸</h1>
+        
+        <!-- 壁纸分类和筛选 -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
+            <div class="flex flex-wrap justify-between items-center">
+                <!-- 分类筛选 -->
+                <div class="flex flex-wrap gap-2 mb-4 md:mb-0">
+                    <button class="filter-btn active" data-category="all">全部</button>
+                    <button class="filter-btn" data-category="nature">自然</button>
+                    <button class="filter-btn" data-category="city">城市</button>
+                    <button class="filter-btn" data-category="abstract">抽象</button>
+                    <button class="filter-btn" data-category="anime">动漫</button>
+                    <button class="filter-btn" data-category="game">游戏</button>
+                </div>
+                
+                <!-- 排序和显示选项 -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <!-- 排序选项 -->
+                    <div class="flex items-center">
+                        <label for="sort" class="mr-2 text-sm text-gray-600 dark:text-gray-400">排序：</label>
+                        <select id="sort" class="px-3 py-1 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="latest">最新上传</option>
+                            <option value="popular">最受欢迎</option>
+                            <option value="random">随机排序</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 显示数量 -->
+                    <div class="flex items-center">
+                        <label for="show" class="mr-2 text-sm text-gray-600 dark:text-gray-400">显示：</label>
+                        <select id="show" class="px-3 py-1 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="12">12张</option>
+                            <option value="24">24张</option>
+                            <option value="48">48张</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 壁纸切换功能 -->
+                    <div class="flex items-center">
+                        <button id="autoChangeToggle" class="flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <i class="fas fa-play mr-1"></i>
+                            <span>自动切换</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 壁纸列表 -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <!-- 壁纸示例1 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="nature">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper1/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例2 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="city">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper2/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例3 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="abstract">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper3/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例4 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="anime">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper4/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例5 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="game">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper5/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例6 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="nature">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper6/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例7 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="city">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper7/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例8 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="abstract">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper8/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例9 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="anime">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper9/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸示例10 -->
+            <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer" data-category="game">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/wallpaper10/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                    <div class="wallpaper-overlay absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <button class="wallpaper-action-btn" title="查看大图">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="下载壁纸">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="设为桌面">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="wallpaper-action-btn" title="收藏壁纸">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 分页 -->
+        <div class="flex justify-center mt-12">
+            <div class="pagination">
+                <button class="page-btn" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 壁纸预览模态框 -->
+    <div id="wallpaperModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+        <div class="relative max-w-4xl max-h-[90vh]">
+            <img id="modalWallpaper" src="" alt="壁纸大图" class="max-w-full max-h-[90vh] object-contain rounded-lg">
+            <button id="closeModal" class="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/40 rounded-full transition-colors">
+                <i class="fas fa-times text-white text-xl"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- 页脚 (复用index.html的页脚结构) -->
+    <footer class="bg-white dark:bg-gray-800 shadow-inner py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- 关于 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">关于</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        一个分享技术、生活和创意的个人博客，记录成长的点滴。
+                    </p>
+                    <div class="social-links flex space-x-4">
+                        <a href="#" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">首页</a></li>
+                        <li><a href="blog.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">博客</a></li>
+                        <li><a href="wallpaper.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">壁纸</a></li>
+                        <li><a href="about.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">关于</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 博客分类 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">博客分类</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">技术</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">生活</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">创意</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">分享</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系信息 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-600 dark:text-blue-400"></i>
+                            <span class="text-gray-600 dark:text-gray-400">example@example.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-blue-600 dark:text-blue-400"></i>
+                            <span class="text-gray-600 dark:text-gray-400">中国 · 北京</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 版权信息 -->
+            <div class="text-center text-gray-500 dark:text-gray-500 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <p>&copy; 2024 个人博客. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Live2D容器 -->
+    <div id="live2d-container" class="fixed bottom-0 right-0 z-40"></div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="js/app.js"></script>
+    <script src="js/wallpaper.js"></script>
+    <script src="js/live2d.js"></script>
+</body>
+</html>

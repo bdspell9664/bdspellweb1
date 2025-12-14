@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人博客 - 博客详情</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入Markdown解析库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- 导航栏 (复用index.html的导航栏结构) -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <i class="fas fa-blog mr-2"></i>个人博客
+            </a>
+            
+            <!-- 导航菜单 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="blog.html" class="nav-link active">博客</a>
+                <a href="wallpaper.html" class="nav-link">壁纸</a>
+                <a href="about.html" class="nav-link">关于</a>
+            </div>
+            
+            <!-- 右侧功能按钮 -->
+            <div class="flex items-center space-x-4">
+                <!-- 主题切换按钮 -->
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                
+                <!-- 搜索按钮 -->
+                <button id="searchToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-search"></i>
+                </button>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobileMenuToggle" class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">首页</a>
+                <a href="blog.html" class="block py-2 px-3 rounded-lg bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400">博客</a>
+                <a href="wallpaper.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">壁纸</a>
+                <a href="about.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">关于</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 搜索框 -->
+    <div id="searchContainer" class="fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50 hidden">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <input type="text" placeholder="搜索博客..." class="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button id="closeSearch" class="ml-4 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <main class="container mx-auto px-4 py-20">
+        <!-- 博客详情 -->
+        <article class="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 md:p-12">
+            <!-- 博客标题和元信息 -->
+            <header class="mb-8">
+                <h1 class="blog-title text-3xl md:text-4xl font-bold mb-4">如何开始学习前端开发</h1>
+                <div class="blog-meta flex flex-wrap items-center text-sm text-gray-500 dark:text-gray-400">
+                    <span class="mr-6 mb-2"><i class="fas fa-calendar-alt mr-2"></i> 2024-01-01</span>
+                    <span class="mr-6 mb-2"><i class="fas fa-tag mr-2"></i> 技术</span>
+                    <span class="mr-6 mb-2"><i class="fas fa-eye mr-2"></i> 1,234</span>
+                    <span class="mb-2"><i class="fas fa-comment mr-2"></i> 45</span>
+                </div>
+            </header>
+            
+            <!-- 博客封面图 -->
+            <div class="blog-cover mb-8">
+                <img src="https://picsum.photos/seed/blog1/1200/600" alt="博客封面" class="w-full h-64 md:h-96 object-cover rounded-lg shadow-md">
+            </div>
+            
+            <!-- 博客内容 -->
+            <div class="blog-content prose dark:prose-invert max-w-none">
+                <h2>什么是前端开发？</h2>
+                <p>前端开发是创建Web页面或Web应用程序的过程，涉及用户直接交互的部分。前端开发者负责实现网站的视觉设计和交互功能，包括HTML、CSS和JavaScript。</p>
+                
+                <h2>学习前端开发的路径</h2>
+                <ol>
+                    <li>HTML：学习网页结构和语义化标签</li>
+                    <li>CSS：学习样式设计和布局技术</li>
+                    <li>JavaScript：学习交互逻辑和动态效果</li>
+                    <li>前端框架：如React、Vue或Angular</li>
+                    <li>工具和最佳实践：Git、构建工具、性能优化等</li>
+                </ol>
+                
+                <h2>推荐的学习资源</h2>
+                <h3>免费资源</h3>
+                <ul>
+                    <li><a href="https://developer.mozilla.org/zh-CN/" target="_blank">MDN Web Docs</a>：最权威的Web开发文档</li>
+                    <li><a href="https://www.w3school.com.cn/" target="_blank">W3School</a>：适合初学者的教程网站</li>
+                    <li><a href="https://freecodecamp.org/" target="_blank">freeCodeCamp</a>：交互式学习平台</li>
+                    <li><a href="https://zh-hans.react.dev/" target="_blank">React官方文档</a>：React框架学习</li>
+                </ul>
+                
+                <h3>付费资源</h3>
+                <ul>
+                    <li><a href="https://www.udemy.com/" target="_blank">Udemy</a>：各种前端开发课程</li>
+                    <li><a href="https://frontendmasters.com/" target="_blank">Frontend Masters</a>：高级前端课程</li>
+                    <li><a href="https://egghead.io/" target="_blank">Egghead</a>：短而精的视频教程</li>
+                </ul>
+                
+                <h2>实践建议</h2>
+                <p>学习前端开发最重要的是实践，以下是一些实践建议：</p>
+                <ol>
+                    <li>创建个人项目：从简单的静态网站开始，逐渐增加复杂度</li>
+                    <li>参与开源项目：贡献代码，学习他人的经验</li>
+                    <li>解决实际问题：尝试解决自己或他人遇到的问题</li>
+                    <li>定期练习：保持编程习惯，每天都要写代码</li>
+                    <li>关注行业动态：了解最新的技术和趋势</li>
+                </ol>
+                
+                <h2>总结</h2>
+                <p>前端开发是一个充满机遇和挑战的领域，学习前端开发需要耐心和毅力。通过系统的学习和持续的实践，你可以成为一名优秀的前端开发者。</p>
+                <p>记住，学习是一个持续的过程，不要害怕犯错，要善于总结和反思。祝你在前端开发的道路上取得成功！</p>
+            </div>
+            
+            <!-- 博客标签 -->
+            <div class="blog-tags mt-8 flex flex-wrap gap-2">
+                <span class="text-sm font-medium">标签：</span>
+                <a href="#" class="tag">前端开发</a>
+                <a href="#" class="tag">HTML</a>
+                <a href="#" class="tag">CSS</a>
+                <a href="#" class="tag">JavaScript</a>
+            </div>
+            
+            <!-- 分享按钮 -->
+            <div class="blog-share mt-8 flex flex-wrap items-center">
+                <span class="text-sm font-medium mr-4">分享：</span>
+                <div class="flex space-x-3">
+                    <a href="#" class="share-btn" title="分享到微博">
+                        <i class="fab fa-weibo"></i>
+                    </a>
+                    <a href="#" class="share-btn" title="分享到微信">
+                        <i class="fab fa-weixin"></i>
+                    </a>
+                    <a href="#" class="share-btn" title="分享到QQ">
+                        <i class="fab fa-qq"></i>
+                    </a>
+                    <a href="#" class="share-btn" title="分享到GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+        
+        <!-- 上一篇/下一篇导航 -->
+        <div class="max-w-3xl mx-auto mt-8 flex flex-col md:flex-row justify-between">
+            <a href="#" class="prev-next-btn mb-4 md:mb-0">
+                <i class="fas fa-chevron-left mr-2"></i>
+                <span>上一篇：CSS Grid布局完全指南</span>
+            </a>
+            <a href="#" class="prev-next-btn text-right">
+                <span>下一篇：JavaScript异步编程完全指南</span>
+                <i class="fas fa-chevron-right ml-2"></i>
+            </a>
+        </div>
+        
+        <!-- 评论区 -->
+        <div class="max-w-3xl mx-auto mt-16 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6">评论区</h2>
+            
+            <!-- 评论表单 -->
+            <form class="comment-form mb-8">
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">昵称</label>
+                    <input type="text" id="name" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">邮箱</label>
+                    <input type="email" id="email" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="comment" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">评论内容</label>
+                    <textarea id="comment" rows="4" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <button type="submit" class="btn primary">提交评论</button>
+            </form>
+            
+            <!-- 评论列表 -->
+            <div class="comment-list">
+                <!-- 评论示例1 -->
+                <div class="comment-item mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-start">
+                        <img src="https://picsum.photos/seed/user1/50/50" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="comment-author font-medium">张三</h4>
+                                <span class="comment-time text-sm text-gray-500 dark:text-gray-400">2024-01-02 14:30</span>
+                            </div>
+                            <p class="comment-content text-gray-600 dark:text-gray-400">这篇文章写得很好，对我很有帮助！谢谢作者分享。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评论示例2 -->
+                <div class="comment-item mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-start">
+                        <img src="https://picsum.photos/seed/user2/50/50" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="comment-author font-medium">李四</h4>
+                                <span class="comment-time text-sm text-gray-500 dark:text-gray-400">2024-01-02 15:45</span>
+                            </div>
+                            <p class="comment-content text-gray-600 dark:text-gray-400">请问作者，学习前端开发需要掌握哪些数学知识？</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评论示例3 -->
+                <div class="comment-item">
+                    <div class="flex items-start">
+                        <img src="https://picsum.photos/seed/user3/50/50" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="comment-author font-medium">王五</h4>
+                                <span class="comment-time text-sm text-gray-500 dark:text-gray-400">2024-01-03 09:15</span>
+                            </div>
+                            <p class="comment-content text-gray-600 dark:text-gray-400">我是一名刚入门的前端开发者，请问有什么推荐的学习资源吗？</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 页脚 (复用index.html的页脚结构) -->
+    <footer class="bg-white dark:bg-gray-800 shadow-inner py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- 关于 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">关于</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        一个分享技术、生活和创意的个人博客，记录成长的点滴。
+                    </p>
+                    <div class="social-links flex space-x-4">
+                        <a href="#" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">首页</a></li>
+                        <li><a href="blog.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">博客</a></li>
+                        <li><a href="wallpaper.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">壁纸</a></li>
+                        <li><a href="about.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">关于</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 博客分类 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">博客分类</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">技术</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">生活</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">创意</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">分享</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系信息 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-600 dark:text-blue-400"></i>
+                            <span class="text-gray-600 dark:text-gray-400">example@example.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-blue-600 dark:text-blue-400"></i>
+                            <span class="text-gray-600 dark:text-gray-400">中国 · 北京</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 版权信息 -->
+            <div class="text-center text-gray-500 dark:text-gray-500 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <p>&copy; 2024 个人博客. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Live2D容器 -->
+    <div id="live2d-container" class="fixed bottom-0 right-0 z-40"></div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="js/app.js"></script>
+    <script src="js/blog.js"></script>
+    <script src="js/live2d.js"></script>
+</body>
+</html>
