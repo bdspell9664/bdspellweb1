@@ -1,0 +1,330 @@
+/* 管理员页面样式 */
+
+/* 基础样式 */
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+/* 装饰元素 */
+.decoration {
+    position: fixed;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* 登录容器 */
+.login-container {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background-color: white;
+    color: #ec4899;
+    border: 2px solid #ec4899;
+    border-radius: 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background-color: #fce7f3;
+    transform: translateY(-2px);
+}
+
+.btn-action {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.btn-edit:hover {
+    background-color: #bfdbfe;
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-delete:hover {
+    background-color: #fecaca;
+    transform: translateY(-2px);
+}
+
+/* 导航栏样式 */
+.admin-nav {
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    position: relative;
+    color: #374151;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem 0;
+}
+
+.nav-link:hover {
+    color: #ec4899;
+}
+
+.nav-link.active {
+    color: #ec4899;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #ec4899;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* 统计卡片样式 */
+.stat-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid #ec4899;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1);
+}
+
+/* 博客项样式 */
+.blog-item {
+    transition: all 0.3s ease;
+}
+
+/* 输入框样式 */
+input[type="text"],
+input[type="password"],
+input[type="date"],
+textarea,
+select {
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    transform: translateY(-1px);
+}
+
+/* 表单标签样式 */
+label {
+    transition: all 0.3s ease;
+}
+
+/* 页面标题样式 */
+.page-header {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+}
+
+/* 设置区域样式 */
+.setting-section {
+    transition: all 0.3s ease;
+}
+
+/* 欢迎信息样式 */
+.welcome-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .login-container {
+        margin: 0 1rem;
+        padding: 2rem;
+    }
+    
+    .admin-nav {
+        padding: 0.5rem 1rem;
+    }
+    
+    .user-info {
+        display: none;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .blog-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1e1b4b, #312e81);
+        color: white;
+    }
+    
+    .login-container,
+    .admin-nav,
+    .welcome-section,
+    .stat-card,
+    .recent-blogs,
+    .page-header,
+    .edit-form-container,
+    .settings-container {
+        background: rgba(30, 27, 75, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    textarea,
+    select {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+    
+    input::placeholder,
+    textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* SimpleMDE编辑器样式定制 */
+.CodeMirror {
+    border: 1px solid #f9a8d4 !important;
+    border-radius: 12px !important;
+    background-color: #fdf2f8 !important;
+}
+
+.dark .CodeMirror {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background-color: rgba(30, 27, 75, 0.5) !important;
+    color: white !important;
+}
+
+.editor-toolbar {
+    border: 1px solid #f9a8d4 !important;
+    border-bottom: none !important;
+    border-radius: 12px 12px 0 0 !important;
+    background-color: #fdf2f8 !important;
+}
+
+.dark .editor-toolbar {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background-color: rgba(30, 27, 75, 0.5) !important;
+}
+
+.editor-toolbar button {
+    color: #ec4899 !important;
+}
+
+.editor-toolbar button:hover,
+.editor-toolbar button.active {
+    background-color: #fce7f3 !important;
+    color: #be185d !important;
+}
+
+.dark .editor-toolbar button:hover,
+.dark .editor-toolbar button.active {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.editor-statusbar {
+    border: 1px solid #f9a8d4 !important;
+    border-top: none !important;
+    border-radius: 0 0 12px 12px !important;
+    background-color: #fdf2f8 !important;
+}
+
+.dark .editor-statusbar {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background-color: rgba(30, 27, 75, 0.5) !important;
+    color: white !important;
+}

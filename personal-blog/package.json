@@ -1,0 +1,26 @@
+{
+  "name": "personal-blog",
+  "version": "1.0.0",
+  "description": "A beautiful personal blog with blog, wallpaper, and Live2D features",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'Development server not configured. Please use a static server like live-server or http-server.'",
+    "build": "echo 'No build step needed for static site.'",
+    "deploy": "echo 'Deployed via GitHub Actions.'"
+  },
+  "keywords": [
+    "blog",
+    "personal",
+    "wallpaper",
+    "live2d"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32"
+  }
+}

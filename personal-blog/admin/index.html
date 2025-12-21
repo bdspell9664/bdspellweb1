@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员控制台</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen">
+    <!-- 装饰元素 -->
+    <div class="decoration absolute top-10 left-10 w-20 h-20 bg-pink-300 rounded-full opacity-30 animate-pulse"></div>
+    <div class="decoration absolute bottom-10 right-10 w-32 h-32 bg-purple-300 rounded-full opacity-20 animate-pulse delay-700"></div>
+    
+    <!-- 管理员导航栏 -->
+    <nav class="admin-nav bg-white/90 backdrop-blur-sm shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-pink-600">
+                <i class="fas fa-crown mr-2"></i>管理员控制台
+            </a>
+            
+            <!-- 导航菜单 -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home mr-1"></i>首页
+                </a>
+                <a href="edit-blog.html" class="nav-link">
+                    <i class="fas fa-edit mr-1"></i>编辑博客
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <i class="fas fa-cog mr-1"></i>设置
+                </a>
+            </div>
+            
+            <!-- 用户信息和退出按钮 -->
+            <div class="flex items-center space-x-4">
+                <div class="user-info flex items-center">
+                    <div class="w-10 h-10 bg-pink-200 rounded-full flex items-center justify-center text-pink-600 font-bold">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="ml-2 text-gray-700 font-medium">管理员</span>
+                </div>
+                <button id="logoutBtn" class="btn-secondary">
+                    <i class="fas fa-sign-out-alt mr-1"></i>退出
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主内容区域 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 欢迎信息 -->
+        <div class="welcome-section bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-8 mb-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-pink-600 mb-2">
+                        <i class="fas fa-heart mr-2"></i>欢迎回来，管理员！
+                    </h2>
+                    <p class="text-gray-600">今天是 <span id="currentDate"></span>，祝您工作愉快！</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <button class="btn-primary">
+                        <i class="fas fa-plus mr-2"></i>新建博客
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 数据统计卡片 -->
+        <div class="stats-grid grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- 博客数量 -->
+            <div class="stat-card bg-white/90 backdrop-blur-sm rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">博客数量</p>
+                        <h3 class="text-3xl font-bold text-pink-600">12</h3>
+                    </div>
+                    <div class="stat-icon bg-pink-200 rounded-full p-4">
+                        <i class="fas fa-blog text-pink-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-green-500 text-sm flex items-center">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        +2 篇 本周
+                    </span>
+                </div>
+            </div>
+            
+            <!-- 壁纸数量 -->
+            <div class="stat-card bg-white/90 backdrop-blur-sm rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">壁纸数量</p>
+                        <h3 class="text-3xl font-bold text-purple-600">48</h3>
+                    </div>
+                    <div class="stat-icon bg-purple-200 rounded-full p-4">
+                        <i class="fas fa-image text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-green-500 text-sm flex items-center">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        +8 张 本周
+                    </span>
+                </div>
+            </div>
+            
+            <!-- 访问量统计 -->
+            <div class="stat-card bg-white/90 backdrop-blur-sm rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">今日访问量</p>
+                        <h3 class="text-3xl font-bold text-blue-600">256</h3>
+                    </div>
+                    <div class="stat-icon bg-blue-200 rounded-full p-4">
+                        <i class="fas fa-eye text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-red-500 text-sm flex items-center">
+                        <i class="fas fa-arrow-down mr-1"></i>
+                        -12% 较昨日
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 最新博客列表 -->
+        <div class="recent-blogs bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-gray-800">
+                    <i class="fas fa-clock mr-2"></i>最新博客
+                </h2>
+                <a href="edit-blog.html" class="text-pink-600 hover:text-pink-800 text-sm">
+                    查看全部 <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <!-- 博客列表 -->
+            <div class="space-y-4">
+                <!-- 博客项 -->
+                <div class="blog-item flex flex-col md:flex-row items-center justify-between p-4 bg-pink-50/50 rounded-xl hover:bg-pink-100/50 transition-colors">
+                    <div class="flex items-center">
+                        <div class="blog-cover w-16 h-16 bg-pink-200 rounded-lg overflow-hidden mr-4">
+                            <img src="https://picsum.photos/seed/blog1/100/100" alt="博客封面" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-800">如何开始学习前端开发</h3>
+                            <p class="text-sm text-gray-600">2024-01-01 · 技术</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 md:mt-0 flex space-x-2">
+                        <button class="btn-action btn-edit" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action btn-delete" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 更多博客项 -->
+                <div class="blog-item flex flex-col md:flex-row items-center justify-between p-4 bg-purple-50/50 rounded-xl hover:bg-purple-100/50 transition-colors">
+                    <div class="flex items-center">
+                        <div class="blog-cover w-16 h-16 bg-purple-200 rounded-lg overflow-hidden mr-4">
+                            <img src="https://picsum.photos/seed/blog2/100/100" alt="博客封面" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-800">程序员的高效工作习惯</h3>
+                            <p class="text-sm text-gray-600">2024-01-02 · 生活</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 md:mt-0 flex space-x-2">
+                        <button class="btn-action btn-edit" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action btn-delete" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="blog-item flex flex-col md:flex-row items-center justify-between p-4 bg-blue-50/50 rounded-xl hover:bg-blue-100/50 transition-colors">
+                    <div class="flex items-center">
+                        <div class="blog-cover w-16 h-16 bg-blue-200 rounded-lg overflow-hidden mr-4">
+                            <img src="https://picsum.photos/seed/blog3/100/100" alt="博客封面" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-800">CSS Grid布局完全指南</h3>
+                            <p class="text-sm text-gray-600">2024-01-03 · 技术</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 md:mt-0 flex space-x-2">
+                        <button class="btn-action btn-edit" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action btn-delete" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

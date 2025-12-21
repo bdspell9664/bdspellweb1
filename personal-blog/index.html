@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人博客 - 主页</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入代码高亮库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/html.min.js"></script>
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-gray-800">
+    <!-- 滚动进度条 -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 z-50 transition-all duration-300 ease-out transform scale-x-0 transform-origin-left"></div>
+    <!-- 装饰元素 -->
+    <div class="decoration top-10 left-10 w-32 h-32 bg-pink-300"></div>
+    <div class="decoration top-1/3 right-20 w-24 h-24 bg-purple-300 animate-pulse delay-700"></div>
+    <div class="decoration bottom-20 left-20 w-40 h-40 bg-blue-300 animate-pulse delay-1000"></div>
+    <div class="decoration bottom-10 right-10 w-20 h-20 bg-pink-300 animate-pulse delay-1300"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-pink-600">
+                <i class="fas fa-heart mr-2"></i>个人博客
+            </a>
+            
+            <!-- 导航菜单 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link active">首页</a>
+                <a href="blog.html" class="nav-link">博客</a>
+                <a href="wallpaper.html" class="nav-link">壁纸</a>
+                <a href="about.html" class="nav-link">关于</a>
+            </div>
+            
+            <!-- 右侧功能按钮 -->
+            <div class="flex items-center space-x-4">
+                <!-- 主题切换按钮 -->
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-pink-100 transition-colors">
+                    <i class="fas fa-moon text-pink-600"></i>
+                </button>
+                
+                <!-- 搜索按钮 -->
+                <button id="searchToggle" class="p-2 rounded-full hover:bg-pink-100 transition-colors">
+                    <i class="fas fa-search text-pink-600"></i>
+                </button>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobileMenuToggle" class="md:hidden p-2 rounded-full hover:bg-pink-100 transition-colors">
+                    <i class="fas fa-bars text-pink-600"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white/95 backdrop-blur-sm shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 px-3 rounded-lg bg-pink-100 text-pink-600">首页</a>
+                <a href="blog.html" class="block py-2 px-3 rounded-lg hover:bg-pink-100 transition-colors">博客</a>
+                <a href="wallpaper.html" class="block py-2 px-3 rounded-lg hover:bg-pink-100 transition-colors">壁纸</a>
+                <a href="about.html" class="block py-2 px-3 rounded-lg hover:bg-pink-100 transition-colors">关于</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 搜索框 -->
+    <div id="searchContainer" class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50 hidden">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <input type="text" placeholder="搜索博客..." class="flex-1 px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50">
+            <button id="closeSearch" class="ml-4 p-2 rounded-full hover:bg-pink-100 transition-colors">
+                <i class="fas fa-times text-pink-600"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <main class="container mx-auto px-4 py-20">
+        <!-- 英雄区域 -->
+        <section class="hero-section mb-16 text-center">
+            <div class="floating mb-6">
+                <i class="fas fa-heart text-9xl text-pink-500 opacity-70"></i>
+            </div>
+            <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-500 bg-clip-text text-transparent">欢迎来到我的个人博客</h1>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-8">分享技术、生活和创意，记录成长的点滴</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="blog.html" class="btn primary">
+                    <i class="fas fa-book mr-2"></i>阅读博客
+                </a>
+                <a href="wallpaper.html" class="btn secondary">
+                    <i class="fas fa-image mr-2"></i>浏览壁纸
+                </a>
+            </div>
+        </section>
+        
+        <!-- 最新博客 -->
+        <section class="latest-blogs mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">最新博客</h2>
+                <a href="blog.html" class="text-blue-600 dark:text-blue-400 hover:underline">
+                    查看全部 <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 博客卡片示例 -->
+                <div class="blog-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="blog-image h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/blog1/600/400" alt="博客图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="blog-content p-6">
+                        <div class="blog-meta flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
+                            <span class="mr-4"><i class="fas fa-calendar-alt mr-1"></i> 2024-01-01</span>
+                            <span><i class="fas fa-tag mr-1"></i> 技术</span>
+                        </div>
+                        <h3 class="blog-title text-xl font-bold mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <a href="blog-detail.html?id=1">如何开始学习前端开发</a>
+                        </h3>
+                        <p class="blog-excerpt text-gray-600 dark:text-gray-400 mb-4">
+                            前端开发是一个充满活力和创造力的领域，本文将介绍如何从零开始学习前端开发，包括学习路径、资源推荐和实践建议。
+                        </p>
+                        <a href="blog-detail.html?id=1" class="read-more text-blue-600 dark:text-blue-400 hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 更多博客卡片 -->
+                <div class="blog-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="blog-image h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/blog2/600/400" alt="博客图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="blog-content p-6">
+                        <div class="blog-meta flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
+                            <span class="mr-4"><i class="fas fa-calendar-alt mr-1"></i> 2024-01-02</span>
+                            <span><i class="fas fa-tag mr-1"></i> 生活</span>
+                        </div>
+                        <h3 class="blog-title text-xl font-bold mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <a href="blog-detail.html?id=2">程序员的高效工作习惯</a>
+                        </h3>
+                        <p class="blog-excerpt text-gray-600 dark:text-gray-400 mb-4">
+                            作为一名程序员，良好的工作习惯可以提高效率、减少错误并保持身心健康。本文将分享一些实用的高效工作习惯。
+                        </p>
+                        <a href="blog-detail.html?id=2" class="read-more text-blue-600 dark:text-blue-400 hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="blog-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="blog-image h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/blog3/600/400" alt="博客图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="blog-content p-6">
+                        <div class="blog-meta flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
+                            <span class="mr-4"><i class="fas fa-calendar-alt mr-1"></i> 2024-01-03</span>
+                            <span><i class="fas fa-tag mr-1"></i> 技术</span>
+                        </div>
+                        <h3 class="blog-title text-xl font-bold mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <a href="blog-detail.html?id=3">CSS Grid布局完全指南</a>
+                        </h3>
+                        <p class="blog-excerpt text-gray-600 dark:text-gray-400 mb-4">
+                            CSS Grid是一种强大的二维布局系统，可以轻松创建复杂的网页布局。本文将详细介绍CSS Grid的各种属性和用法。
+                        </p>
+                        <a href="blog-detail.html?id=3" class="read-more text-blue-600 dark:text-blue-400 hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 精选壁纸 -->
+        <section class="featured-wallpapers mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">精选壁纸</h2>
+                <a href="wallpaper.html" class="text-blue-600 dark:text-blue-400 hover:underline">
+                    查看全部 <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- 壁纸示例 -->
+                <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wallpaper1/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                </div>
+                <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wallpaper2/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                </div>
+                <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wallpaper3/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                </div>
+                <div class="wallpaper-item rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wallpaper4/400/300" alt="壁纸" class="w-full h-48 object-cover">
+                </div>
+            </div>
+        </section>
+        
+        <!-- 关于我 -->
+        <section class="about-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 mb-16">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="about-avatar mb-6 md:mb-0 md:mr-8">
+                    <img src="https://picsum.photos/seed/avatar/200/200" alt="头像" class="w-32 h-32 rounded-full object-cover border-4 border-blue-500 shadow-lg">
+                </div>
+                <div class="about-content">
+                    <h2 class="text-3xl font-bold mb-4">关于我</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        我是一名热爱技术和创作的开发者，专注于前端开发和用户体验设计。喜欢分享知识，记录生活，探索新技术。
+                    </p>
+                    <div class="social-links flex space-x-4 mb-4">
+                        <a href="#" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    <a href="about.html" class="text-blue-600 dark:text-blue-400 hover:underline flex items-center inline-block">
+                        了解更多 <i class="fas fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer class="bg-white dark:bg-gray-800 shadow-inner py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- 关于 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">关于</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        一个分享技术、生活和创意的个人博客，记录成长的点滴。
+                    </p>
+                    <div class="social-links flex space-x-4">
+                        <a href="#" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">首页</a></li>
+                        <li><a href="blog.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">博客</a></li>
+                        <li><a href="wallpaper.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">壁纸</a></li>
+                        <li><a href="about.html" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">关于</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 博客分类 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">博客分类</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">技术</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">生活</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">创意</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">分享</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系信息 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-600 dark:text-blue-400"></i>
+                            <span class="text-gray-600 dark:text-gray-400">example@example.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-blue-600 dark:text-blue-400"></i>
+                            <span class="text-gray-600 dark:text-gray-400">中国 · 北京</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 版权信息 -->
+            <div class="text-center text-gray-500 dark:text-gray-500 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <p>&copy; 2024 个人博客. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Live2D容器 -->
+    <div id="live2d-container" class="fixed bottom-0 right-0 z-40"></div>
+    
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" title="返回顶部">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="js/app.js"></script>
+    <script src="js/blog.js"></script>
+    <script src="js/wallpaper.js"></script>
+    <script src="js/live2d.js"></script>
+    <script src="js/decorations.js"></script>
+    
+    <!-- 图片懒加载和返回顶部功能 -->
+    <script>
+        // 图片懒加载
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            
+            images.forEach(img => {
+                img.classList.add('loaded');
+            });
+        });
+        
+        // 返回顶部按钮功能
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.pageYOffset > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

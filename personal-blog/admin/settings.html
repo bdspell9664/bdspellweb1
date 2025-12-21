@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站设置</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen">
+    <!-- 管理员导航栏 -->
+    <nav class="admin-nav bg-white/90 backdrop-blur-sm shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-pink-600">
+                <i class="fas fa-crown mr-2"></i>管理员控制台
+            </a>
+            
+            <!-- 导航菜单 -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home mr-1"></i>首页
+                </a>
+                <a href="edit-blog.html" class="nav-link">
+                    <i class="fas fa-edit mr-1"></i>编辑博客
+                </a>
+                <a href="settings.html" class="nav-link active">
+                    <i class="fas fa-cog mr-1"></i>设置
+                </a>
+            </div>
+            
+            <!-- 用户信息和退出按钮 -->
+            <div class="flex items-center space-x-4">
+                <div class="user-info flex items-center">
+                    <div class="w-10 h-10 bg-pink-200 rounded-full flex items-center justify-center text-pink-600 font-bold">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="ml-2 text-gray-700 font-medium">管理员</span>
+                </div>
+                <button id="logoutBtn" class="btn-secondary">
+                    <i class="fas fa-sign-out-alt mr-1"></i>退出
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主内容区域 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 页面标题 -->
+        <div class="page-header bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 mb-8">
+            <h1 class="text-2xl font-bold text-pink-600">
+                <i class="fas fa-cog mr-2"></i>网站设置
+            </h1>
+            <p class="text-gray-600 mt-2">配置网站的基本信息和功能</p>
+        </div>
+        
+        <!-- 设置表单 -->
+        <div class="settings-container bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-8 mb-8">
+            <form id="settingsForm" class="space-y-8">
+                <!-- 网站基本信息 -->
+                <div class="setting-section">
+                    <h2 class="text-xl font-bold text-pink-600 mb-4 flex items-center">
+                        <i class="fas fa-globe mr-2"></i>网站基本信息
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <!-- 网站标题 -->
+                        <div>
+                            <label for="siteTitle" class="block text-sm font-medium text-gray-700 mb-2">网站标题</label>
+                            <input type="text" id="siteTitle" name="siteTitle" 
+                                   class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                   placeholder="请输入网站标题" value="个人博客" required>
+                        </div>
+                        
+                        <!-- 网站描述 -->
+                        <div>
+                            <label for="siteDescription" class="block text-sm font-medium text-gray-700 mb-2">网站描述</label>
+                            <textarea id="siteDescription" name="siteDescription" rows="3"
+                                      class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                      placeholder="请输入网站描述">一个分享技术、生活和创意的个人博客</textarea>
+                        </div>
+                        
+                        <!-- 网站Logo -->
+                        <div>
+                            <label for="siteLogo" class="block text-sm font-medium text-gray-700 mb-2">网站Logo</label>
+                            <div class="flex items-center space-x-4">
+                                <div class="logo-preview w-16 h-16 bg-pink-200 rounded-lg overflow-hidden flex items-center justify-center">
+                                    <i class="fas fa-blog text-2xl text-pink-600"></i>
+                                </div>
+                                <input type="file" id="siteLogo" name="siteLogo" accept="image/*"
+                                       class="hidden">
+                                <label for="siteLogo" class="btn-secondary cursor-pointer">
+                                    <i class="fas fa-upload mr-2"></i>上传Logo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 个人信息设置 -->
+                <div class="setting-section pt-4 border-t border-pink-200">
+                    <h2 class="text-xl font-bold text-pink-600 mb-4 flex items-center">
+                        <i class="fas fa-user mr-2"></i>个人信息设置
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <!-- 昵称 -->
+                        <div>
+                            <label for="nickname" class="block text-sm font-medium text-gray-700 mb-2">昵称</label>
+                            <input type="text" id="nickname" name="nickname" 
+                                   class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                   placeholder="请输入昵称" value="张三" required>
+                        </div>
+                        
+                        <!-- 头像 -->
+                        <div>
+                            <label for="avatar" class="block text-sm font-medium text-gray-700 mb-2">头像</label>
+                            <div class="flex items-center space-x-4">
+                                <div class="avatar-preview w-16 h-16 bg-pink-200 rounded-full overflow-hidden flex items-center justify-center">
+                                    <i class="fas fa-user text-2xl text-pink-600"></i>
+                                </div>
+                                <input type="file" id="avatar" name="avatar" accept="image/*"
+                                       class="hidden">
+                                <label for="avatar" class="btn-secondary cursor-pointer">
+                                    <i class="fas fa-upload mr-2"></i>上传头像
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 个人简介 -->
+                        <div>
+                            <label for="bio" class="block text-sm font-medium text-gray-700 mb-2">个人简介</label>
+                            <textarea id="bio" name="bio" rows="4"
+                                      class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                      placeholder="请输入个人简介">我是一名热爱技术和创作的开发者，专注于前端开发和用户体验设计。喜欢分享知识，记录生活，探索新技术。</textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 密码修改 -->
+                <div class="setting-section pt-4 border-t border-pink-200">
+                    <h2 class="text-xl font-bold text-pink-600 mb-4 flex items-center">
+                        <i class="fas fa-lock mr-2"></i>密码修改
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <!-- 当前密码 -->
+                        <div>
+                            <label for="currentPassword" class="block text-sm font-medium text-gray-700 mb-2">当前密码</label>
+                            <input type="password" id="currentPassword" name="currentPassword" 
+                                   class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                   placeholder="请输入当前密码">
+                        </div>
+                        
+                        <!-- 新密码 -->
+                        <div>
+                            <label for="newPassword" class="block text-sm font-medium text-gray-700 mb-2">新密码</label>
+                            <input type="password" id="newPassword" name="newPassword" 
+                                   class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                   placeholder="请输入新密码">
+                        </div>
+                        
+                        <!-- 确认新密码 -->
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">确认新密码</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" 
+                                   class="w-full px-4 py-3 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 bg-pink-50"
+                                   placeholder="请确认新密码">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 保存按钮 -->
+                <div class="flex justify-end">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save mr-2"></i>保存设置
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        // 头像预览功能
+        const avatarInput = document.getElementById('avatar');
+        const avatarPreview = document.querySelector('.avatar-preview');
+        
+        avatarInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    avatarPreview.innerHTML = `<img src="${event.target.result}" alt="头像预览" class="w-full h-full object-cover rounded-full">`;
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+        
+        // Logo预览功能
+        const logoInput = document.getElementById('siteLogo');
+        const logoPreview = document.querySelector('.logo-preview');
+        
+        logoInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    logoPreview.innerHTML = `<img src="${event.target.result}" alt="Logo预览" class="w-full h-full object-cover">`;
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+        
+        // 表单提交处理
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 简单的表单验证
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (newPassword !== confirmPassword) {
+                alert('新密码和确认密码不一致');
+                return;
+            }
+            
+            // 模拟保存设置
+            alert('设置保存成功！');
+        });
+    </script>
+</body>
+</html>
